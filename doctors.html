@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctors — HealthCare MS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg></div>
+      <span class="sidebar-title">Health<span>Care</span> MS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <div class="nav-group-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="nav-label">Dashboard</span></a>
+        <a href="patients.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="nav-label">Patients</span></a>
+        <a href="appointments.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Appointments</span></a>
+        <a href="doctors.html" class="nav-item active"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7.5v9l-8 4.5L4 16.5v-9L12 3l8 4.5z"/></svg><span class="nav-label">Doctors</span></a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-group-label">Finance</div>
+        <a href="billing.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-label">Billing</span></a>
+        <a href="reports.html" class="nav-item"><svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span class="nav-label">Reports</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">AD</div>
+        <div class="sidebar-footer-text"><span class="user-name">Admin User</span><span class="user-role">System Administrator</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content" id="mainContent">
+    <header class="navbar">
+      <div class="navbar-left">
+        <button class="toggle-btn" id="toggleBtn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="search-box"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Search doctors..." oninput="filterDoctors(this.value)"></div>
+      </div>
+      <div class="navbar-right">
+        <div class="role-switcher"><label>Role:</label><select class="role-select" id="roleSelect"><option value="admin">Admin</option><option value="doctor">Doctor</option><option value="receptionist">Receptionist</option></select></div>
+        <button class="icon-btn"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+        <div class="navbar-avatar">AD</div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Doctor Management</div>
+          <div class="page-subtitle">View and manage hospital medical staff</div>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn btn-secondary">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>
+            Export
+          </button>
+          <button class="btn btn-primary" data-modal="addDoctorModal" data-role="admin">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Doctor
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters mb-4">
+        <select class="filter-select" id="deptFilter" onchange="renderDoctorCards()">
+          <option value="">All Departments</option>
+          <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>Oncology</option><option>Pulmonology</option>
+        </select>
+        <select class="filter-select" id="availFilter" onchange="renderDoctorCards()">
+          <option value="">All Availability</option>
+          <option value="Available">Available</option>
+          <option value="On Leave">On Leave</option>
+          <option value="Busy">Busy</option>
+        </select>
+      </div>
+
+      <!-- Doctor Cards -->
+      <div class="doctor-grid" id="doctorGrid"></div>
+
+      <!-- Doctor Table -->
+      <div class="card mt-6">
+        <div class="card-header">
+          <div class="card-title">Doctor Schedule Overview</div>
+          <span class="badge badge-primary">Today — Feb 5, 2024</span>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrapper" style="border:none;border-radius:0">
+            <table>
+              <thead><tr><th>Doctor</th><th>Specialization</th><th>Today's Patients</th><th>Next Slot</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="doctorScheduleTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Add Doctor Modal -->
+<div class="modal-overlay" id="addDoctorModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Add New Doctor</span>
+      <button class="modal-close" data-close="true"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <form onsubmit="handleAddDoctor(event)">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input placeholder="Dr. Full Name" required></div>
+          <div class="form-group"><label>Employee ID</label><input placeholder="DOC-XXX" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Specialization *</label><input placeholder="e.g. Cardiology" required></div>
+          <div class="form-group"><label>Experience (years)</label><input type="number" placeholder="10" min="0"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" placeholder="dr.name@hospital.com"></div>
+          <div class="form-group"><label>Phone</label><input placeholder="555-0000"></div>
+        </div>
+        <div class="form-group"><label>Availability</label>
+          <select><option>Available</option><option>Busy</option><option>On Leave</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close="true">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add Doctor</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="js/app.js"></script>
+<script>
+const doctors = [
+  { id: 'DOC-001', name: 'Dr. Jonathan Smith', spec: 'Cardiology', dept: 'Cardiology', exp: 15, patients: 12, rating: 4.9, status: 'Available', next: '10:00 AM', color: '#2563eb', initials: 'JS' },
+  { id: 'DOC-002', name: 'Dr. Priya Patel', spec: 'Endocrinology', dept: 'Endocrinology', exp: 11, patients: 9, rating: 4.8, status: 'Available', next: '11:30 AM', color: '#10b981', initials: 'PP' },
+  { id: 'DOC-003', name: 'Dr. Mark Williams', spec: 'Pulmonology', dept: 'Pulmonology', exp: 8, patients: 7, rating: 4.7, status: 'Busy', next: '02:00 PM', color: '#f59e0b', initials: 'MW' },
+  { id: 'DOC-004', name: 'Dr. Christine Brown', spec: 'Orthopedics', dept: 'Orthopedics', exp: 14, patients: 11, rating: 4.9, status: 'Available', next: '09:30 AM', color: '#7c3aed', initials: 'CB' },
+  { id: 'DOC-005', name: 'Dr. Ahmed Hassan', spec: 'Neurology', dept: 'Neurology', exp: 12, patients: 8, rating: 4.8, status: 'On Leave', next: '—', color: '#ef4444', initials: 'AH' },
+  { id: 'DOC-006', name: 'Dr. Sarah Kim', spec: 'Pediatrics', dept: 'Pediatrics', exp: 9, patients: 14, rating: 4.9, status: 'Available', next: '10:30 AM', color: '#ec4899', initials: 'SK' },
+  { id: 'DOC-007', name: 'Dr. Robert Garcia', spec: 'Oncology', dept: 'Oncology', exp: 18, patients: 6, rating: 4.7, status: 'Available', next: '01:00 PM', color: '#06b6d4', initials: 'RG' },
+  { id: 'DOC-008', name: 'Dr. Lisa Chen', spec: 'Nephrology', dept: 'Nephrology', exp: 10, patients: 10, rating: 4.8, status: 'Busy', next: '03:00 PM', color: '#84cc16', initials: 'LC' },
+];
+
+const statusBadgeDoc = s => {
+  const m = { Available: 'badge-success', 'On Leave': 'badge-gray', Busy: 'badge-warning' };
+  return `<span class="badge ${m[s] || 'badge-gray'}">${s}</span>`;
+};
+
+function renderDoctorCards() {
+  const dept = document.getElementById('deptFilter')?.value || '';
+  const avail = document.getElementById('availFilter')?.value || '';
+  const filtered = doctors.filter(d =>
+    (dept === '' || d.dept === dept) && (avail === '' || d.status === avail)
+  );
+  document.getElementById('doctorGrid').innerHTML = filtered.map(d => `
+    <div class="doctor-card">
+      <div class="doctor-avatar" style="background:${d.color}">${d.initials}</div>
+      <div class="doctor-name">${d.name}</div>
+      <div class="doctor-spec">${d.spec}</div>
+      <div style="margin-top:8px">${statusBadgeDoc(d.status)}</div>
+      <div class="doctor-stats">
+        <div><div class="doctor-stat-val">${d.patients}</div><div class="doctor-stat-lbl">Patients</div></div>
+        <div><div class="doctor-stat-val">${d.exp}yr</div><div class="doctor-stat-lbl">Experience</div></div>
+        <div><div class="doctor-stat-val">★ ${d.rating}</div><div class="doctor-stat-lbl">Rating</div></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn btn-sm btn-outline w-full" style="justify-content:center" onclick="Toast.show('Schedule','Opening ${d.name} schedule','info')">Schedule</button>
+        <button class="btn btn-sm btn-secondary w-full" style="justify-content:center">Profile</button>
+      </div>
+    </div>`).join('');
+  renderScheduleTable(filtered);
+}
+
+function renderScheduleTable(data) {
+  document.getElementById('doctorScheduleTbody').innerHTML = data.map(d => `
+    <tr>
+      <td><div class="td-user"><div class="td-avatar" style="background:${d.color}">${d.initials}</div><div><div class="font-semibold">${d.name}</div><div class="text-xs text-gray">${d.id}</div></div></div></td>
+      <td>${d.spec}</td>
+      <td><span class="badge badge-primary">${d.patients}</span></td>
+      <td><span class="text-sm">${d.next}</span></td>
+      <td>${statusBadgeDoc(d.status)}</td>
+      <td><button class="btn btn-sm btn-secondary" onclick="Toast.show('Viewing','Opening ${d.name} details','info')">View</button></td>
+    </tr>`).join('');
+}
+
+function filterDoctors(q) {
+  const filtered = doctors.filter(d =>
+    d.name.toLowerCase().includes(q.toLowerCase()) || d.spec.toLowerCase().includes(q.toLowerCase())
+  );
+  document.getElementById('doctorGrid').innerHTML = filtered.map(d => `
+    <div class="doctor-card">
+      <div class="doctor-avatar" style="background:${d.color}">${d.initials}</div>
+      <div class="doctor-name">${d.name}</div>
+      <div class="doctor-spec">${d.spec}</div>
+      <div style="margin-top:8px">${statusBadgeDoc(d.status)}</div>
+      <div class="doctor-stats">
+        <div><div class="doctor-stat-val">${d.patients}</div><div class="doctor-stat-lbl">Patients</div></div>
+        <div><div class="doctor-stat-val">${d.exp}yr</div><div class="doctor-stat-lbl">Experience</div></div>
+        <div><div class="doctor-stat-val">★ ${d.rating}</div><div class="doctor-stat-lbl">Rating</div></div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px">
+        <button class="btn btn-sm btn-outline w-full" style="justify-content:center">Schedule</button>
+        <button class="btn btn-sm btn-secondary w-full" style="justify-content:center">Profile</button>
+      </div>
+    </div>`).join('');
+}
+
+function handleAddDoctor(e) {
+  e.preventDefault();
+  Modal.close('addDoctorModal');
+  Toast.show('Doctor added', 'New doctor registered successfully', 'success');
+}
+
+renderDoctorCards();
+</script>
+</body>
+</html>
